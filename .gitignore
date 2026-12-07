@@ -1,0 +1,16 @@
+# Compiled Java classes and build output
+out/
+*.class
+*.jar
+
+# IntelliJ IDEA project files
+.idea/
+*.iml
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Local runtime data (optional: keep if data/ holds local CSV/logs)
+data/*.csv
+data/*.log

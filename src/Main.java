@@ -1,12 +1,16 @@
 import exception.InvalidTransactionException;
+import exception.StorageException;
 import model.Category;
 import model.Expense;
 import model.Income;
 import model.Transaction;
+import repository.CsvTransactionRepository;
+import repository.TransactionRepository;
 import service.CategoryFilter;
 import service.LedgerService;
 
 import java.nio.file.LinkOption;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -31,15 +35,28 @@ public class Main {
         }
         System.out.printf("%nCurrent Balance: %.2f%n", ledger.getBalance());
 
-        System.out.println("%n------- Total by Category ---------");
+        System.out.println("\n------- Total by Category ---------");
         for (Map.Entry<Category, Double> entry : ledger.getSignedTotalsByCategory().entrySet()) {
             System.out.printf("%s: %.2f%n", entry.getKey(), entry.getValue());
         }
 
-        System.out.println("%n---- Food Filter ----- ");
+        System.out.println("\n---- Food Filter ----- ");
         List<Transaction> foodTxs = ledger.filter(new CategoryFilter(Category.FOOD));
         for (Transaction tx : foodTxs) {
             System.out.println(tx);
+        }
+
+        TransactionRepository repository = new CsvTransactionRepository(Path.of("data/transactions.csv"));
+        try {
+            repository.saveAll(ledger.getTransactions());
+            List<Transaction> loaded = repository.loadAll();
+            System.out.println("Loaded transactions: " + loaded.size());
+        } catch (StorageException e) {
+            System.out.println("Storage error: " + e.getMessage());
+        } catch (InvalidTransactionException e) {
+            System.out.println("Invalid CSV data: " + e.getMessage());
+        } catch (Exception e) {
+            System.out.println("Unexpected error: " + e.getMessage());
         }
     }
 }

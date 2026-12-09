@@ -1,3 +1,4 @@
+import exception.InvalidTransactionException;
 import model.Category;
 import model.Expense;
 import model.Income;
@@ -5,6 +6,7 @@ import model.Transaction;
 import service.CategoryFilter;
 import service.LedgerService;
 
+import java.nio.file.LinkOption;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
@@ -17,6 +19,11 @@ public class Main {
         ledger.addTransaction(new Expense(18.00, LocalDate.now(), Category.FOOD, "Lunch"));
         ledger.addTransaction(new Expense(600.0, LocalDate.now(), Category.RENT, "Room rent"));
 
+        try {
+            ledger.addTransaction(new Income(8, LocalDate.now(), null, "Invalid"));
+        } catch (InvalidTransactionException e) {
+            System.out.println("Caught expected error: " + e.getMessage());
+        }
 
         System.out.println("-------All Transactions---------");
         for (Transaction tx : ledger.getTransactions()) {

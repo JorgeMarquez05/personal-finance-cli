@@ -1,5 +1,7 @@
 package model;
 
+import exception.InvalidTransactionException;
+
 import java.time.LocalDate;
 import java.util.UUID;
 
@@ -12,13 +14,13 @@ public abstract class Transaction {
 
     protected Transaction(double amount, LocalDate date, Category category, String description) {
         if (amount <= 0) {
-            throw new IllegalArgumentException("Amount must be greater than 0");
+            throw new InvalidTransactionException("Amount must be greater than 0");
         }
         if (date == null) {
-            throw new IllegalArgumentException("Date cannot be null");
+            throw new InvalidTransactionException("Date cannot be null");
         }
         if (category == null) {
-            throw new IllegalArgumentException("The transaction must be on one category ");
+            throw new InvalidTransactionException("The transaction must be on one category ");
         }
         this.id = UUID.randomUUID().toString().substring(0, 8);
         this.amount = amount;

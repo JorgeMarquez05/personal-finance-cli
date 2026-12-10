@@ -9,13 +9,12 @@ import repository.TransactionRepository;
 import service.CategoryFilter;
 import service.LedgerService;
 
-import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;
 
-public class Main {
+public class TestMain {
     public static void main(String[] args) {
         LedgerService ledger = new LedgerService();
         ledger.addTransaction(new Income(1000, LocalDate.now(), Category.SALARY, "Monthly Salary"));

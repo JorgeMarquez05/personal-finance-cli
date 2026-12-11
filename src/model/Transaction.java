@@ -55,6 +55,6 @@ public abstract class Transaction {
 
     @Override
     public String toString() {
-        return String.format("[%s] %s | %s | %.2f | %s", id, date, getType(), signedAmount(), description);
+        return String.format("[%s] %s | %-7s | %9.2f | %-10s | %s", id, date, getType(), signedAmount(), category, description);
     }
 }

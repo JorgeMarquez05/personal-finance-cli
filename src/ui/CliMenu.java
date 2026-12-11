@@ -4,12 +4,16 @@ import exception.InvalidTransactionException;
 import exception.StorageException;
 import model.*;
 import repository.TransactionRepository;
+import service.CategoryFilter;
 import service.LedgerService;
+import service.TransactionFilter;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Scanner;
+
+import static ui.TransactionPrinter.printTable;
 
 
 public class CliMenu {
@@ -71,8 +75,8 @@ public class CliMenu {
         switch (selected) {
             case ADD_INCOME -> addTransaction(true);
             case ADD_EXPENSE -> addTransaction(false);
-//            case LIST_ALL -> listTransactions();
-//            case FILTER_BY_CATEGORY -> filterByCategory();
+            case LIST_ALL -> listTransactions();
+            case FILTER_BY_CATEGORY -> filterByCategory();
 //            case SHOW_SUMMARY -> showSummary();
 //            case SAVE -> saveTransactions();
             case EXIT -> {
@@ -97,6 +101,22 @@ public class CliMenu {
         } catch (InvalidTransactionException e) {
             System.out.println("Validation error: " + e.getMessage());
         }
+    }
+
+    private void listTransactions() {
+        List<Transaction> transactions = ledger.getTransactions();
+        if (transactions.isEmpty()) {
+            System.out.println("No transactions record yet");
+            return;
+        }
+        printTable("All transactions", transactions);
+    }
+
+
+    private void filterByCategory() {
+        Category category = readCategory();
+        List<Transaction> transactions = ledger.filter(new CategoryFilter(category));
+        printTable("Filter by " + category.name(), transactions);
     }
 
     private void saveTransactions() {

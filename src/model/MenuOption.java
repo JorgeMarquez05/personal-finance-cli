@@ -32,4 +32,10 @@ public enum MenuOption {
         }
         return null;
     }
+
+    public static void printMenuOptions() {
+        for (MenuOption option : MenuOption.values()) {
+            System.out.println(option.getCode() + ": " + option.getLabel());
+        }
+    }
 }

@@ -118,7 +118,7 @@ public class CsvTransactionRepository implements TransactionRepository {
         try {
             return Double.parseDouble(rawAmount);
         } catch (NumberFormatException e) {
-            throw new InvalidTransactionException("Invalid amout on line " + lineNbr + ": " + rawAmount);
+            throw new InvalidTransactionException("Invalid amount on line " + lineNbr + ": " + rawAmount);
         }
     }
 

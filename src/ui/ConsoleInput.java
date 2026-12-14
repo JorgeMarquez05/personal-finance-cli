@@ -49,15 +49,29 @@ public final class ConsoleInput {
         Category[] categories = Category.values();
         System.out.print("Category (");
         for (int i = 0; i < categories.length; ++i) {
-            System.out.print(categories[i].name() + (i < categories.length - 1 ? ", " : ""));
+            System.out.print(i + 1 + ": " + categories[i].name() + (i < categories.length - 1 ? ", " : ""));
         }
         System.out.print("): ");
+
     }
 
     public static Category readCategory(Scanner scanner) {
+        Category[] categories = Category.values();
+
         while (true) {
             printCategories();
             String input = scanner.nextLine().trim().toUpperCase();
+
+            try {
+                int choice = Integer.parseInt(input);
+                if (choice >= 1 && choice <= categories.length) {
+                    return categories[choice - 1];
+                } else {
+                    System.out.println("Number out of range. Pick between 1 " + categories.length + ".");
+                }
+            } catch (NumberFormatException ignored) {
+            }
+
             try {
                 return Category.valueOf(input);
             } catch (IllegalArgumentException e) {

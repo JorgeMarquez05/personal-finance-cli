@@ -49,7 +49,7 @@ public class TransactionPrinter {
         return "-".repeat(leftDashes) + safeTitle + "-".repeat(rightDashes);
     }
 
-    private static void printTitle(String title, int width) {
+    public static void printTitle(String title, int width) {
         System.out.println(formatTitle(title, width));
     }
 

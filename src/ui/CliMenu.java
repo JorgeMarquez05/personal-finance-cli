@@ -9,17 +9,21 @@ import service.LedgerService;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
 import static model.MenuOption.printMenuOptions;
 import static ui.ConsoleInput.*;
 import static ui.TransactionPrinter.printTable;
+import static ui.TransactionPrinter.printTitle;
 
 
 public class CliMenu {
     private final LedgerService ledger;
     private final TransactionRepository repository;
     private final Scanner scanner;
+    private static final int HEADER_LENGTH = 40;
+
 
     public CliMenu(LedgerService ledgerService, TransactionRepository repository, Scanner scanner) {
         this.ledger = ledgerService;
@@ -52,7 +56,7 @@ public class CliMenu {
     }
 
     private void printMenu() {
-        System.out.println("\n----------------Personal Finance CLI----------------");
+        printTitle("Personal Finance CLI", HEADER_LENGTH);
         printMenuOptions();
     }
 
@@ -71,8 +75,8 @@ public class CliMenu {
             case ADD_EXPENSE -> addTransaction(false);
             case LIST_ALL -> listTransactions();
             case FILTER_BY_CATEGORY -> filterByCategory();
-//            case SHOW_SUMMARY -> showSummary();
-//            case SAVE -> saveTransactions();
+            case SHOW_SUMMARY -> showSummary();
+            case SAVE -> saveTransactions();
             case EXIT -> {
                 saveTransactions();
                 System.out.println("Goodbye!");
@@ -107,6 +111,15 @@ public class CliMenu {
         Category category = readCategory(scanner);
         List<Transaction> transactions = ledger.filter(new CategoryFilter(category));
         printTable("Filter by " + category.name(), transactions);
+    }
+
+    private void showSummary() {
+        printTitle("Show Summary", HEADER_LENGTH);
+        System.out.printf("\nCurrent Balance: %.2f\n", ledger.getBalance());
+        printTitle("Totals by Category", HEADER_LENGTH);
+        for (Map.Entry<Category, Double> entry : ledger.getSignedTotalsByCategory().entrySet()) {
+            System.out.printf("%s: %.2f%n", entry.getKey(), entry.getValue());
+        }
     }
 
     private void saveTransactions() {

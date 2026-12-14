@@ -51,7 +51,7 @@ public abstract class Transaction {
 
     public abstract double signedAmount();
 
-    public abstract String getType();
+    public abstract TransactionType getType();
 
     @Override
     public String toString() {

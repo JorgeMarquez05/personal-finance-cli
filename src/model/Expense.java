@@ -13,7 +13,7 @@ public class Expense extends Transaction {
     }
 
     @Override
-    public String getType() {
-        return "EXPENSE";
+    public TransactionType getType() {
+        return TransactionType.EXPENSE;
     }
 }

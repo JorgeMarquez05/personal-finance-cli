@@ -71,8 +71,8 @@ public class CliMenu {
 
     private boolean handleChoice(MenuOption selected) {
         switch (selected) {
-            case ADD_INCOME -> addTransaction(true);
-            case ADD_EXPENSE -> addTransaction(false);
+            case ADD_INCOME -> addTransaction(TransactionType.INCOME);
+            case ADD_EXPENSE -> addTransaction(TransactionType.EXPENSE);
             case LIST_ALL -> listTransactions();
             case FILTER_BY_CATEGORY -> filterByCategory();
             case SHOW_SUMMARY -> showSummary();
@@ -86,16 +86,20 @@ public class CliMenu {
         return selected != MenuOption.EXIT;
     }
 
-    private void addTransaction(boolean isIncome) {
+    private void addTransaction(TransactionType type) {
         try {
             double amount = readDouble(scanner, "Amount: ");
             LocalDate date = readDate(scanner, "Date (YYYY-MM-DD, blank for today): ");
             Category category = readCategory(scanner);
             String description = readNonEmptyString(scanner, "Description: ");
-            Transaction tx = isIncome ? new Income(amount, date, category, description) : new Expense(amount, date, category, description);
+
+            Transaction tx = switch (type) {
+                case INCOME -> new Income(amount, date, category, description);
+                case EXPENSE -> new Expense(amount, date, category, description);
+            };
 
             ledger.addTransaction(tx);
-            System.out.println((isIncome ? "Income" : "Expense") + " added.");
+            System.out.println(type.getLabel() + " added.");
         } catch (InvalidTransactionException e) {
             System.out.println("Validation error: " + e.getMessage());
         }

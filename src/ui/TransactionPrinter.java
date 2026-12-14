@@ -30,7 +30,7 @@ public class TransactionPrinter {
 
     public static String formatRow(Transaction tx) {
         Objects.requireNonNull(tx, "Transaction cannot be null");
-        return (String.format(ROW_FORMAT, tx.getId(), tx.getDate(), tx.getType(), tx.signedAmount(), tx.getCategory(), tx.getDescription()));
+        return (String.format(ROW_FORMAT, tx.getId(), tx.getDate(), tx.getType().getLabel(), tx.signedAmount(), tx.getCategory(), tx.getDescription()));
     }
 
     private static void printRows(List<Transaction> transactions) {
@@ -41,8 +41,7 @@ public class TransactionPrinter {
 
     private static String formatTitle(String title, int width) {
         String safeTitle = (title == null || title.isBlank()) ? "" : " " + title.trim().toUpperCase() + " ";
-        if (safeTitle.length() >= width)
-            return safeTitle;
+        if (safeTitle.length() >= width) return safeTitle;
         int totalDashes = width - safeTitle.length();
         int leftDashes = totalDashes / 2;
         int rightDashes = totalDashes - leftDashes;

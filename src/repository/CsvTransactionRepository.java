@@ -62,7 +62,7 @@ public class CsvTransactionRepository implements TransactionRepository {
     }
 
     private String toCsvLine(Transaction tx) {
-        String type = (tx instanceof Income) ? "INCOME" : "EXPENSE";
+        String type = tx.getType().getLabel();
         String cleanDescription = sanitizeDescription(tx.getDescription());
         return String.join(DELIMITER, type, Double.toString(tx.getAmount()), tx.getDate().toString(), tx.getCategory().name(), cleanDescription);
     }

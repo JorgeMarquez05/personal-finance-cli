@@ -3,11 +3,14 @@ package ui;
 import exception.InvalidTransactionException;
 import exception.StorageException;
 import model.*;
+import repository.CsvTransactionRepository;
 import repository.TransactionRepository;
-import service.CategoryFilter;
-import service.LedgerService;
+import service.*;
 
+import javax.swing.tree.TreeNode;
+import java.nio.file.Path;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -20,12 +23,14 @@ import static ui.TransactionPrinter.printTitle;
 
 public class CliMenu {
     private final LedgerService ledger;
-    private final TransactionRepository repository;
+    //    private final TransactionRepository repository;
+    private final CsvTransactionRepository repository;
     private final Scanner scanner;
     private static final int HEADER_LENGTH = 40;
+    private static final Path EXPORTS_DIR = Path.of("exports");
 
 
-    public CliMenu(LedgerService ledgerService, TransactionRepository repository, Scanner scanner) {
+    public CliMenu(LedgerService ledgerService, CsvTransactionRepository repository, Scanner scanner) {
         this.ledger = ledgerService;
         this.repository = repository;
         this.scanner = scanner;
@@ -75,6 +80,10 @@ public class CliMenu {
             case ADD_EXPENSE -> addTransaction(TransactionType.EXPENSE);
             case LIST_ALL -> listTransactions();
             case FILTER_BY_CATEGORY -> filterByCategory();
+            case FILTER_BY_TYPE -> filterByType();
+            case FILTER_BY_MONTH -> filterByYearMonth();
+            case EXPORT_MONTHLY_CSV -> exportMonthlyCsvs();
+            case EXPORT_YEAR_CSV -> exportYearCsv();
             case SHOW_SUMMARY -> showSummary();
             case SAVE -> saveTransactions();
             case EXIT -> {
@@ -110,11 +119,50 @@ public class CliMenu {
         printTable("All transactions", transactions);
     }
 
+    private void runFilter(String title, TransactionFilter filter) {
+        List<Transaction> transactions = ledger.filter(filter);
+        printTable(title, transactions);
+    }
 
     private void filterByCategory() {
         Category category = readCategory(scanner);
-        List<Transaction> transactions = ledger.filter(new CategoryFilter(category));
-        printTable("Filter by " + category.name(), transactions);
+        runFilter("Filter by " + category.name(), new CategoryFilter(category));
+    }
+
+    private void filterByYearMonth() {
+        YearMonth yearMonth = readYearMonth(scanner, "Month (YYYY-MM): ");
+        runFilter("Filter by " + yearMonth, new MonthFilter(yearMonth));
+    }
+
+    private void filterByType() {
+        TransactionType type = readTransactionType(scanner);
+        runFilter("Filter by " + type, new TypeFilter(type));
+    }
+
+    private void exportYearCsv() {
+        int year = ConsoleInput.readInt(scanner, "Year (YYYY): ");
+        try {
+            Path exportedFile = repository.exportYear(ledger.getTransactions(), year, EXPORTS_DIR);
+            System.out.println("Year CSV exported to: " + exportedFile);
+        } catch (StorageException e) {
+            System.out.println("Failed to export year CSV: " + e.getMessage());
+        }
+    }
+
+    private void exportMonthlyCsvs() {
+        try {
+            List<Path> exportedFiles = repository.exportMonthly(ledger.getTransactions(), EXPORTS_DIR);
+            if (exportedFiles.isEmpty()) {
+                System.out.println("No transactions found to export monthly CSVs.");
+                return;
+            }
+            System.out.println("Monthly CSVs exported:");
+            for (Path file : exportedFiles) {
+                System.out.println(" - " + file);
+            }
+        } catch (StorageException e) {
+            System.out.println("Failed to export monthly CSVs: " + e.getMessage());
+        }
     }
 
     private void showSummary() {

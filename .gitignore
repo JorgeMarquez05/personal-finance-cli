@@ -14,3 +14,4 @@ Thumbs.db
 # Local runtime data (optional: keep if data/ holds local CSV/logs)
 data/*.csv
 data/*.log
+exports/*.csv

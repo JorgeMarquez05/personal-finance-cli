@@ -5,9 +5,13 @@ public enum MenuOption {
     ADD_EXPENSE(2, "Add Expense"),
     LIST_ALL(3, "List All Transactions"),
     FILTER_BY_CATEGORY(4, "Filter by Category"),
-    SHOW_SUMMARY(5, "Show Balance and Totals"),
-    SAVE(6, "Save to CSV"),
-    EXIT(7, "Exit");
+    FILTER_BY_TYPE(5, "Filter by Type"),
+    FILTER_BY_MONTH(6, "Filter by Month"),
+    SHOW_SUMMARY(7, "Show Balance and Totals"),
+    EXPORT_YEAR_CSV(8, "Export year Csv"),
+    EXPORT_MONTHLY_CSV(9, "Export Monthly Csv"),
+    SAVE(10, "Save to CSV"),
+    EXIT(11, "Exit");
 
     private final int code;
     private final String label;

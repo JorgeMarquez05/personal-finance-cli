@@ -1,9 +1,12 @@
 package ui;
 
 import model.Category;
+import model.Transaction;
+import model.TransactionType;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.Scanner;
 
 public final class ConsoleInput {
@@ -67,7 +70,7 @@ public final class ConsoleInput {
                 if (choice >= 1 && choice <= categories.length) {
                     return categories[choice - 1];
                 } else {
-                    System.out.println("Number out of range. Pick between 1 " + categories.length + ".");
+                    System.out.println("Number out of range. Pick between 1 and " + categories.length + ".");
                 }
             } catch (NumberFormatException ignored) {
             }
@@ -88,6 +91,29 @@ public final class ConsoleInput {
                 return input;
             }
             System.out.println("This field cannot be empty");
+        }
+    }
+
+    public static TransactionType readTransactionType(Scanner scanner) {
+        while (true) {
+            System.out.println("Type (INCOME/I or EXPENSE/E): ");
+            TransactionType type = TransactionType.fromInput(scanner.nextLine());
+            if (type != null) {
+                return type;
+            }
+            System.out.println("Invalid type");
+        }
+    }
+
+    public static YearMonth readYearMonth(Scanner scanner, String prompt) {
+        while (true) {
+            System.out.println(prompt);
+            String input = scanner.nextLine().trim();
+            try {
+                return YearMonth.parse(input);
+            } catch (DateTimeException e) {
+                System.out.println("Invalid month format. Use YYYY-MM (ex. 2026-12)");
+            }
         }
     }
 

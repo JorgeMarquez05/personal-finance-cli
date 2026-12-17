@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
-public class CsvStorage {
+public class CsvStorage implements TransactionExporter {
     private static final String DELIMITER = ";";
     private static final String HEADER = "type;amount;date;category;description";
 
@@ -60,6 +60,7 @@ public class CsvStorage {
         }
     }
 
+    @Override
     public Path exportYear(List<Transaction> transactions, int year, Path outputDir) {
         validateExportArgs(transactions, outputDir);
 
@@ -75,6 +76,7 @@ public class CsvStorage {
         return targetFile;
     }
 
+    @Override
     public List<Path> exportMonthly(List<Transaction> transactions, Path outputDir) {
         validateExportArgs(transactions, outputDir);
 

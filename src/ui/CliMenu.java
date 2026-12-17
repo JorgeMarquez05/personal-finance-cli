@@ -3,7 +3,8 @@ package ui;
 import exception.InvalidTransactionException;
 import exception.StorageException;
 import model.*;
-import repository.CsvTransactionRepository;
+import repository.TransactionExporter;
+import repository.TransactionRepository;
 import service.*;
 
 import java.nio.file.Path;
@@ -21,16 +22,17 @@ import static ui.TransactionPrinter.printTitle;
 
 public class CliMenu {
     private final LedgerService ledger;
-    //    private final TransactionRepository repository;
-    private final CsvTransactionRepository repository;
+    private final TransactionRepository repository;
+    private final TransactionExporter exporter;
     private final Scanner scanner;
     private static final int HEADER_LENGTH = 40;
     private static final Path EXPORTS_DIR = Path.of("exports");
 
 
-    public CliMenu(LedgerService ledgerService, CsvTransactionRepository repository, Scanner scanner) {
+    public CliMenu(LedgerService ledgerService, TransactionRepository repository, TransactionExporter exporter, Scanner scanner) {
         this.ledger = ledgerService;
         this.repository = repository;
+        this.exporter = exporter;
         this.scanner = scanner;
     }
 
@@ -140,7 +142,7 @@ public class CliMenu {
     private void exportYearCsv() {
         int year = ConsoleInput.readInt(scanner, "Year (YYYY): ");
         try {
-            Path exportedFile = repository.exportYear(ledger.getTransactions(), year, EXPORTS_DIR);
+            Path exportedFile = exporter.exportYear(ledger.getTransactions(), year, EXPORTS_DIR);
             System.out.println("Year CSV exported to: " + exportedFile);
         } catch (StorageException e) {
             System.out.println("Failed to export year CSV: " + e.getMessage());
@@ -149,7 +151,7 @@ public class CliMenu {
 
     private void exportMonthlyCsvs() {
         try {
-            List<Path> exportedFiles = repository.exportMonthly(ledger.getTransactions(), EXPORTS_DIR);
+            List<Path> exportedFiles = exporter.exportMonthly(ledger.getTransactions(), EXPORTS_DIR);
             if (exportedFiles.isEmpty()) {
                 System.out.println("No transactions found to export monthly CSVs.");
                 return;

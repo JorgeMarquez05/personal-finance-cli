@@ -1,4 +1,4 @@
-import repository.CsvStorage;
+import repository.CsvExporter;
 import repository.CsvTransactionRepository;
 import repository.TransactionExporter;
 import repository.TransactionRepository;
@@ -42,7 +42,7 @@ public class Main {
 
     private static TransactionExporter createExporter(String exportFormat) {
         return switch (exportFormat) {
-            case "csv" -> new CsvStorage(Path.of("data/transactions.csv"));
+            case "csv" -> new CsvExporter();
             case "json" -> throw new UnsupportedOperationException("JSON exporter not implemented yet");
             default -> throw new IllegalArgumentException("Unsupported export format: " + exportFormat);
         };

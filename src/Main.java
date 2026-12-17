@@ -1,5 +1,4 @@
 import repository.CsvTransactionRepository;
-import repository.TransactionRepository;
 import service.LedgerService;
 import ui.CliMenu;
 

@@ -1,7 +1,5 @@
 package model;
 
-import java.util.Locale;
-
 public enum TransactionType {
     INCOME("Income"), EXPENSE("Expense");
     private final String label;

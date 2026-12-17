@@ -124,7 +124,7 @@ public class CsvStorage {
     private void ensureParentDirectory(Path filePath) throws IOException {
         Path parent = filePath.getParent();
         if (parent != null && !Files.exists(parent)) {
-            Files.createDirectory(parent);
+            Files.createDirectories(parent);
         }
     }
 
